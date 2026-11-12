@@ -53,7 +53,7 @@ for name, pub, gen, s in checks:
     print(f"{name:42s} {int(ok.sum()):3d} of {ok.size:3d} reproduced   max |diff| {np.abs(pub[s] - gen[s]).max():.1e}")
     for i, (p, g, k) in enumerate(zip(pub[s], gen[s], ok)):
         out.append({"cells": name, "index": i, "published": repr(float(p)), "generated": repr(float(g)),
-                    "match": "yes" if k else "NO"})
+                    "diff": "0" if p == g else f"{p - g:.2e}"})
 
 with open(HERE / "compare.csv", "w", newline="") as f:
     w = csv.DictWriter(f, list(out[0]))

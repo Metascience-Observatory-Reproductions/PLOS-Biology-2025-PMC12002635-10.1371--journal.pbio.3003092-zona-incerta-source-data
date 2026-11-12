@@ -116,6 +116,32 @@ placeholder table left in by mistake, a disclosed simulation we missed, or undis
 anonymisation. The sections above state what the paper says about the values and what is still
 unexplained.
 
+<!-- rngdetect-kit:start -->
+## Generator details
+
+Every block the `rngdetect` screen matched in this paper, with the call that regenerates it.
+`rngdetect_replay_kit/` replays each block in a fresh session and checks it cell by cell against the
+published values (`published_values.csv` gives each value's sheet and cell). The kit is
+written automatically from the screen's fits and covers only those blocks; the sections above
+cover the rest of the reproduction.
+
+| block | where | Python (NumPy) | MATLAB / R | stream positions | values reproduced |
+|---|---|---|---|---|---|
+| F1B1 | pbio.3003092.s009.xlsx [Fig1C], row '0.187570125766735' | `np.random.seed(5489)`, then `0 + 0.195 * np.random.random_sample(182)` | `rng('default')`, then `0 + 0.195 * rand(182, 1)` | 122–181 | 60 of 60 |
+| F2B1 | pbio.3003092.s009.xlsx [SFig5C], row '8.14723686393179' | `np.random.seed(5489)`, then `0 + 10 * np.random.random_sample(30)` | `rng('default')`, then `0 + 10 * rand(30, 1)` | 0–29 | 29 of 29 |
+| F3B1 | pbio.3003092.s009.xlsx [SFig8A], row '0.187816764826413' | `np.random.seed(5489)`, then `0 + 0.25 * np.random.random_sample(121)` | `rng('default')`, then `0 + 0.25 * rand(121, 1)` | 60–120 | 61 of 61 |
+| F3B2 | pbio.3003092.s009.xlsx [SFig8A], row '0.187570125766735' | `np.random.seed(5489)`, then `0 + 0.195 * np.random.random_sample(182)` | `rng('default')`, then `0 + 0.195 * rand(182, 1)` | 122–181 | 60 of 60 |
+
+- **Stream positions** are 0-based draws after seeding. A block starting at position *k* takes
+  the values that follow the first *k* draws; the code draws through the block's last position
+  and keeps the block's slice (see `replay.py`).
+- **Consecutive blocks.** Blocks under one seed whose positions follow on from each other are
+  consistent with one run of the generator drawing them in order.
+- **MATLAB.** `rng(seed); rand` gives the same stream as NumPy's `RandomState(seed).random_sample`;
+  `rng('default')` is seed 5489. `replay.m` runs in MATLAB and in GNU Octave (Octave loads the
+  MT19937 state file).
+<!-- rngdetect-kit:end -->
+
 ## Files
 
 | file | contents |
@@ -127,11 +153,13 @@ unexplained.
 | `checks.py` | internal-consistency checks that need no generator |
 | `compare.csv` | published value, generated value (the generator's exact output) and diff (published − generated), written by `replay.py` |
 | `sources/` | downloaded papers and data for local reference; not committed (see `.gitignore`) |
+| `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), and the `compare.csv` they write |
 
 ## Run
 
     pip install -r requirements.txt
     python replay.py
     python checks.py
+    cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 
 **Funding stated** (Funding statement). "This work was supported by the SUNY Stony Brook internal fund to Q.X., and the Thomas Hartman Center for Parkinson's Research to Q.X."

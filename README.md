@@ -96,7 +96,7 @@ article's Europe PMC XML for local reference, all from the PMC Open Access bucke
 
 ## Related reproductions
 
-- [NatCommun-2023-PMC10636191-10.1038--s41467-023-43066-9-striatal-latencies](https://github.com/Metascience-Observatory-Reproductions/NatCommun-2023-PMC10636191-10.1038--s41467-023-43066-9-striatal-latencies): Chen A. P. F., Chen L., Shi K. W., Cheng E., Ge S., Xiong Q., *Nature Communications* 2023, doi:10.1038/s41467-023-43066-9. Three shared authors (Allen P. F. Chen, Lu Chen, Qiaojie Xiong), same laboratory. Its Source Data has values from the same MATLAB default stream, and there they are what Supplementary Fig. 5g plots and tests.
+- [Nature-Communications-2023-PMC10636191-10.1038--s41467-023-43066-9-striatal-latencies](https://github.com/Metascience-Observatory-Reproductions/Nature-Communications-2023-PMC10636191-10.1038--s41467-023-43066-9-striatal-latencies): Chen A. P. F., Chen L., Shi K. W., Cheng E., Ge S., Xiong Q., *Nature Communications* 2023, doi:10.1038/s41467-023-43066-9. Three shared authors (Allen P. F. Chen, Lu Chen, Qiaojie Xiong), same laboratory. Its Source Data has values from the same MATLAB default stream, and there they are what Supplementary Fig. 5g plots and tests.
 
 ## About this reproduction
 

@@ -29,11 +29,12 @@ Findings discussed in this README file are presented for informational purposes 
 
 ```matlab
 rng('default')                     % or a fresh MATLAB session (Mersenne Twister, seed 5489)
-u = rand(182, 1);
+u = rand(182, 1);                  % one stream, drawn once, in order
 s5c = 10*u(1:30);  s5c(2) = s5c(2) + 3;   % SFig5C latencies: uniform 0-10 ms, neuron 2 + 3 ms
 es1 = 0.25*u(61:121);                     % SFig8A row 23 (61 values)
-es0 = [0.18757...; 0.195*u(123:182)];     % SFig8A row 26 (first value not reproduced)
+es0 = [0.187570125766735; 0.195*u(123:182)];  % SFig8A row 26; first value is a literal, not from the stream
 fig1c_row5 = es0;                         % Fig1C row 5 is an exact copy of SFig8A row 26
+disp([s5c(:); es1(:); es0(:); fig1c_row5(:)])  % all 212 generated cells
 ```
 
 - **SFig5C, 30 of 30.** 29 values are `10*rand` exactly. Neuron 2 is 12.0579…, which is

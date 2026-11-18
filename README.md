@@ -19,6 +19,10 @@ it are transcribed here:
 | `sfig8_evidence_strength.csv`, `es0_row26` | `SFig8A` row 26, 61 values | "evidencestrenght =0", same neurons |
 | `sfig8_evidence_strength.csv`, `fig1c_row5` | `Fig1C` row 5, 61 values | under "Mean" of "Example Neuronal Traces" (Fig 1C) |
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Finding
 
 **212 cells** are MATLAB's default random stream, scaled, with one value shifted by exactly 3:
@@ -163,7 +167,3 @@ cover the rest of the reproduction.
     cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 
 **Funding stated** (Funding statement). "This work was supported by the SUNY Stony Brook internal fund to Q.X., and the Thomas Hartman Center for Parkinson's Research to Q.X."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
